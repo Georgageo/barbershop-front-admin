@@ -1,0 +1,22 @@
+<p-tabs value="0">
+  <p-tablist>
+    @for (tab of tabs; track tab.value) {
+        <p-tab [value]="tab.value">{{ tab.label }}</p-tab>
+    }
+  </p-tablist>
+   <p-tabpanels>
+    @for (tab of tabs; track tab.value) {
+      <p-tabpanel [value]="tab.value">
+        @if (tab.component) {
+          <ng-container *ngComponentOutlet="tab.component"></ng-container>
+        } @else {
+          <div class="flex flex-row items-center justify-start gap-2">
+            <i class="pi pi-exclamation-triangle"></i>
+            <p>Component not available.</p>
+          </div>
+        }
+      </p-tabpanel>
+    }
+  </p-tabpanels>
+</p-tabs>
+

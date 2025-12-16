@@ -1,0 +1,62 @@
+
+<h1 class="text-4xl mb-10">Products</h1>
+
+	<p-toolbar class="mb-10" [style]="{ 'border-radius': '3rem', 'padding': '1rem 1rem 1rem 1.5rem' }">
+		<ng-template #start>
+			
+		</ng-template>
+
+		<ng-template #end>
+			<div class="flex items-center gap-2">
+				<p-button
+					severity="primary" 
+					label="Create new product" 
+					size="small" />
+				<!-- <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" [style]="{ width: '32px', height: '32px' }" /> -->
+			</div>
+		</ng-template>
+	</p-toolbar>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+  @for (product of products; track product.id) {
+    <p-card class="w-full max-w-md flex flex-col overflow-hidden h-full">
+			<!-- Header -->
+			<ng-template #header>
+				<img
+					alt="{{ product.name }}"
+					class="w-full h-40 object-cover"
+					[src]="'/images/products/' + product.image" />
+			</ng-template>
+
+			<!-- Title & Subtitle -->
+			<ng-template #title>{{ product.name }}</ng-template>
+			<ng-template #subtitle>€{{ product.price }}</ng-template>
+
+			<!-- Description (content που μεγαλώνει) -->
+			<div class="flex-1">
+				<p class="text-sm text-slate-600" [contentEditable]="true">
+					{{ product.description }}
+				</p>
+			</div>
+
+			<!-- Footer -->
+			<ng-template #footer>
+				<div class="flex gap-3 mt-2">
+					<p-button label="Edit" severity="primary" styleClass="w-full" (onClick)="onEdit()"/>
+					<p-button label="Delete" severity="danger" styleClass="w-full" />
+				</div>
+			</ng-template>
+		</p-card>
+
+	}
+
+</div>
+
+
+
+<app-dialog
+	[(visible)]="showDialog"
+	(cancel)="showDialog = false"
+	(submit)="onDialogSubmit($event)"
+/>
